@@ -10,13 +10,13 @@ export default function Home() {
       <main id="main-content">
         <section className="home-hero grid-background">
           <div className="shell hero-inner">
-            <p className="code-label">/* Senior Software Engineer &amp; Tech Lead */</p>
+            <p className="code-label">/* Senior Software Engineer &amp; AI Engineering Consultant */</p>
             <h1 className="hero-title">
               <span>Hi, I&apos;m Meherwer Ali.</span>
-              <span className="hero-title-muted">I build software systems<br className="desktop-break" /> that scale<i className="cursor" aria-hidden="true" /></span>
+              <span className="hero-title-muted">I build distributed systems<br className="desktop-break" /> and AI platforms<i className="cursor" aria-hidden="true" /></span>
             </h1>
             <p className="hero-summary">
-              Senior software engineer and tech lead building distributed systems, cloud platforms, reliable AI integrations, and modern web products across Java, Node.js, and TypeScript.
+              I bring 8+ years of hands-on engineering experience across Java and Spring Boot, TypeScript and NestJS. I lead teams and take software from architecture and testing through Kubernetes delivery and production support.
             </p>
             <a className="primary-button" href="/work/">View Work <span aria-hidden="true">→</span></a>
           </div>

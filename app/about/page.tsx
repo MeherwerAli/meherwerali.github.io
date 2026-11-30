@@ -3,30 +3,41 @@ import { SectionRule, SiteFooter, SiteHeader } from "../site-chrome";
 
 export const metadata: Metadata = {
   title: "About — Meherwer Ali",
-  description: "Software engineering experience, portfolio evidence, and working principles.",
+  description: "Meherwer Ali’s experience in AI engineering consulting, distributed systems, and hands-on technical leadership.",
 };
 
 const focus = [
-  "Distributed software systems",
-  "Node.js service platforms",
-  "Production cloud & infrastructure",
-  "AI integration boundaries",
-  "Applied AI product delivery",
-  "Pragmatic frontend & UI",
+  "Distributed systems architecture",
+  "AI platform services and product delivery",
+  "Event-driven design and data consistency",
+  "SQL and NoSQL data modelling",
+  "Kubernetes delivery and observability",
+  "Technical leadership and mentorship",
 ] as const;
 
 const stack = [
   { label: "Backend platforms", values: ["Java 17", "Spring Boot 3", "Spring Cloud", "Hibernate"] },
-  { label: "Service platforms", values: ["Node.js", "ExpressJS", "NestJS", "TypeScript", "Python", "FastAPI"] },
+  { label: "Service platforms", values: ["TypeScript", "Node.js", "NestJS", "CQRS", "TypeORM", "Express", "Python"] },
   { label: "Data & messaging", values: ["Apache Kafka", "Redis", "PostgreSQL", "MySQL", "MongoDB", "Debezium"] },
-  { label: "Cloud & operations", values: ["Kubernetes", "GKE", "Docker", "GCP", "AWS", "Terraform", "OpenTelemetry"] },
-  { label: "AI integration", values: ["Vertex AI", "BigQuery", "Structured output", "Cited RAG", "Evaluations", "vLLM"] },
+  { label: "Cloud & operations", values: ["Kubernetes", "AKS", "GKE", "Docker", "Helm", "Argo CD", "GitLab CI", "Terraform"] },
+  { label: "AI engineering", values: ["Document extraction", "Embeddings", "Guardrails", "Vertex AI", "Evaluations"] },
+  { label: "Testing & identity", values: ["JUnit", "Mockito", "Testcontainers", "Playwright", "Keycloak", "OAuth 2.0"] },
   { label: "Frontend", values: ["React", "Next.js", "AngularJS", "Redux", "Zustand"] },
 ] as const;
 
 const evidence = [
   {
-    date: "2023 — Present",
+    date: "Sep 2026 — Present",
+    title: "AI engineering consulting",
+    summary: "Enterprise AI platform and business workflows for a UAE development bank.",
+    bullets: [
+      "Build document processing, extraction, embedding, and guardrail services with NestJS, PostgreSQL, Kafka, and Keycloak.",
+      "Led implementation of a corporate KPI scorecard and 16 departmental scorecards from initial scaffold into system integration testing ahead of user acceptance testing.",
+      "Use AI-assisted specification and code review, then deliver through GitLab CI, Helm, and Argo CD to AKS.",
+    ],
+  },
+  {
+    date: "Aug 2023 — Jul 2026",
     title: "Real-time public-safety integration",
     summary: "Résumé-backed, redacted employer architecture case study.",
     bullets: [
@@ -46,7 +57,7 @@ const evidence = [
     ],
   },
   {
-    date: "2018 — Present",
+    date: "2018 — 2026",
     title: "Production platform ownership",
     summary: "AWS delivery, Kubernetes operations, GKE migration, GCP services, IAM, and observability.",
     bullets: [
@@ -81,13 +92,13 @@ export default function AboutPage() {
           <div className="about-story">
             <h2 className="sr-only" id="about-summary-title">About Meherwer Ali</h2>
             <p className="about-lead">
-              I&apos;m <span>Meherwer Ali</span>, a Senior Software Engineer and Tech Lead. My work spans distributed systems, cloud platforms, reliable AI integrations, frontend delivery, and backend services across Java, Node.js, and TypeScript.
+              I&apos;m <span>Meherwer Ali</span>, a Senior Software Engineer and AI Engineering Consultant with 8+ years of experience. I design distributed systems and build enterprise AI platforms across Java and Spring Boot, TypeScript and NestJS.
             </p>
             <p>
-              I&apos;ve worked across public safety, travel, healthcare, club-management, and e-commerce systems—designing service boundaries, Kafka pipelines, database-change streams, multi-tenant JVM platforms, and cloud operating models.
+              I design service boundaries around business domains, choose data stores around access patterns, and decide where processes need strong consistency. I carry those decisions through testing, delivery, observability, and production support.
             </p>
             <p>
-              I lead teams the same way I design software—clear ownership, reversible decisions, measurable outcomes, and no hidden complexity passed downstream.
+              I stay hands-on as a technical lead. I mentor engineers, review designs and code, and work with Product and QA to take systems from specification to production.
             </p>
 
             <div className="experience-block">

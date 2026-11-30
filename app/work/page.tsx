@@ -12,7 +12,7 @@ import { SectionRule, SiteFooter, SiteHeader } from "../site-chrome";
 
 export const metadata: Metadata = {
   title: "Work — Meherwer Ali",
-  description: "Distributed systems, cloud infrastructure, reliable AI, frontend, and backend engineering case studies.",
+  description: "Case studies on enterprise AI platforms, distributed systems, and Kubernetes delivery.",
 };
 
 const workGroups = [
@@ -28,7 +28,7 @@ const workGroups = [
   },
   {
     title: "AI integration & applied AI",
-    description: "AI appears as a bounded stage or product capability built on explicit backend contracts.",
+    description: "Enterprise AI services, event-driven data processing, and public projects in AI integration and evaluation.",
     projects: [...integrationProjects, ...aiProjects],
   },
   {
@@ -47,7 +47,7 @@ export default function WorkPage() {
         <header className="shell page-intro">
           <h1>Work</h1>
           <p>
-            Software systems across distributed architecture, Java and Spring Boot, Node.js, event-driven platforms, cloud infrastructure, frontend delivery, and reliable AI integration.
+            Selected work in enterprise AI, distributed systems, and production infrastructure across Java and Spring Boot, TypeScript and NestJS.
           </p>
         </header>
         <div className="shell projects-section">
