@@ -156,7 +156,7 @@ export const infrastructureProjects: readonly Project[] = [
     summary:
       "A production platform migration from hand-operated Kubernetes infrastructure to GKE, with GCP service, IAM, and observability responsibilities made explicit.",
     stack: ["GKE", "Kubernetes", "GCP", "IAM", "Cloud Storage", "BigQuery"],
-    result: "Résumé evidence: production workloads moved from bare-metal Kubernetes to GKE with the GCP team",
+    result: "Résumé evidence: production workloads moved to GKE with the GCP team without service interruption",
     sourceNote: "Employer-owned infrastructure and runbooks are confidential; this dossier contains only redacted résumé evidence.",
     caseStudy: {
       problem:
@@ -164,7 +164,7 @@ export const infrastructureProjects: readonly Project[] = [
       architecture:
         "The migration moved workloads to GKE and integrated Cloud Storage, Compute Engine, Workstations, IAM, BigQuery, and Vertex AI responsibilities within GCP.",
       failure:
-        "The résumé does not publish cutover, rollback, backup, multi-zone, or recovery-time evidence. This page therefore describes migration ownership without claiming zero downtime or disaster-recovery guarantees.",
+        "The résumé reports that the migration completed without service interruption. Cutover, rollback, and disaster-recovery procedures are confidential.",
       security:
         "IAM responsibilities are acknowledged, while account structure, policies, identities, network controls, and deployment manifests remain confidential.",
       evidence: [
@@ -183,6 +183,35 @@ export const infrastructureProjects: readonly Project[] = [
 ];
 
 export const integrationProjects: readonly Project[] = [
+  {
+    slug: "enterprise-ai-platform",
+    title: "Enterprise AI Platform",
+    category: "Employer AI engineering case study",
+    summary:
+      "An enterprise AI platform for a UAE development bank with shared document processing, extraction, embedding, and guardrail services.",
+    stack: ["TypeScript", "NestJS", "React", "PostgreSQL", "Apache Kafka", "Keycloak", "AKS"],
+    result: "Engineering across AI services, event-driven workflows, and GitOps delivery",
+    sourceNote: "This case study draws on redacted CV and cover letter evidence. The platform and its source code are confidential.",
+    caseStudy: {
+      problem:
+        "Business products needed shared AI services for working with documents, as well as a way to manage model choices, costs, and approvals.",
+      architecture:
+        "The NestJS backend is a modular monolith using CQRS and per-module PostgreSQL schemas. Kafka carries events between workflows. A React console provides a model catalogue, cost dashboards, and approval workflows.",
+      failure:
+        "The role includes debugging shared service and messaging issues. Retry, replay, fallback, and recovery behaviour for the platform are confidential.",
+      security:
+        "The platform uses Keycloak authentication through a backend-for-frontend. This summary omits model inputs, bank data, access rules, and deployment details.",
+      evidence: [
+        "Engineering scope covers document processing, extraction, embeddings, and guardrails.",
+        "Delivery uses GitLab CI and GitOps with Helm and Argo CD on AKS.",
+      ],
+      demo: "The employer-owned platform is confidential.",
+      decisions:
+        "Shared AI capabilities are organised into modules with dedicated PostgreSQL schemas. The team works from business requirements through design and specifications and uses AI-assisted specification and code review.",
+      limitations:
+        "This is an ongoing consulting engagement. Performance, model quality, and adoption figures are confidential or unavailable for public verification.",
+    },
+  },
   {
     slug: "ai-data-integration-platform",
     title: "AI Data Integration Platform",
@@ -398,9 +427,9 @@ export const projects: readonly Project[] = [
 ];
 
 export const featuredProjects: readonly Project[] = [
+  integrationProjects[0],
   experienceProjects[0],
   publicBackendProjects[0],
-  experienceProjects[2],
   infrastructureProjects[0],
 ];
 

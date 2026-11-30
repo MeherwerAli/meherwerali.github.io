@@ -22,7 +22,7 @@ export default function ContactPage() {
         <header className="shell page-intro contact-intro">
           <h1>Contact</h1>
           <p>
-            Whether it&apos;s distributed systems architecture, an event-driven platform, or a reliable AI boundary, I&apos;m open to thoughtful engineering conversations.
+            Get in touch to discuss enterprise AI platforms, distributed systems, or technical leadership.
           </p>
         </header>
 
@@ -64,7 +64,7 @@ export default function ContactPage() {
             </div>
             <div className="availability-card">
               <p><span>/*</span> Availability <span>*/</span></p>
-              <strong>Open to senior software engineering, tech lead, and architecture conversations.</strong>
+              <strong>Open to discussing senior software engineering, AI engineering consulting, and technical leadership roles. Open to relocation.</strong>
             </div>
           </div>
         </section>

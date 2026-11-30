@@ -8,6 +8,7 @@ const routeFiles = new Map([
   ["/work/", "work/index.html"],
   ["/about/", "about/index.html"],
   ["/contact/", "contact/index.html"],
+  ["/work/enterprise-ai-platform/", "work/enterprise-ai-platform/index.html"],
   ["/work/public-safety-distributed-integration/", "work/public-safety-distributed-integration/index.html"],
   ["/work/multi-tenant-jvm-modernization/", "work/multi-tenant-jvm-modernization/index.html"],
   ["/work/b2b-travel-microservices-platform/", "work/b2b-travel-microservices-platform/index.html"],
@@ -56,6 +57,7 @@ test("project index leads with backend experience and preserves public portfolio
     "B2B Travel Microservices Platform",
     "Healthcare Change-Data-Capture Pipeline",
     "Bare-Metal Kubernetes to GKE Migration",
+    "Enterprise AI Platform",
     "AI Data Integration Platform",
     "LLM Reliability Gateway",
     "Cited Research Workbench",
@@ -77,6 +79,7 @@ test("project index leads with backend experience and preserves public portfolio
     assert.match(html, new RegExp(`href="${repository.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
   }
   for (const slug of [
+    "enterprise-ai-platform",
     "public-safety-distributed-integration",
     "multi-tenant-jvm-modernization",
     "b2b-travel-microservices-platform",
@@ -93,6 +96,7 @@ test("project index leads with backend experience and preserves public portfolio
 
 test("flagship pages retain every architecture dossier dimension", () => {
   for (const route of [
+    "/work/enterprise-ai-platform/",
     "/work/public-safety-distributed-integration/",
     "/work/multi-tenant-jvm-modernization/",
     "/work/b2b-travel-microservices-platform/",
@@ -177,20 +181,24 @@ test("social metadata is site-specific and screenshot-only private details were 
   assert.match(pages.get("/"), /property="og:image" content="https:\/\/meherwerali\.github\.io\/og\.png"/);
   assert.doesNotMatch(allHtml, /codex-preview|react-loading-skeleton|Starter Project/);
   assert.doesNotMatch(allHtml, /\(\+971\)|Zenith Gulf|AirRetailer|MEDZnMORE|Sibisoft|Nucleus Solutions|Sharjah Police|Dubai Police|WantedDB|SourceDB/);
+  assert.doesNotMatch(allHtml, /Emirates Development Bank|Unison Insight|Al Etihad Credit Bureau|\[COMPANY\]|\[ROLE TITLE\]|Immediate Availability|30 days.{0,10}notice|UAE Residence Visa/i);
 });
 
 test("positioning matches the CV title without erasing technical evidence", () => {
   const home = pages.get("/");
   const work = pages.get("/work/");
   const about = pages.get("/about/");
-  assert.match(home, /Senior Software Engineer &amp; Tech Lead/);
-  assert.match(home, /Java, Node\.js, and TypeScript/);
+  assert.match(home, /Senior Software Engineer &amp; AI Engineering Consultant/);
+  assert.match(home, /Java and Spring Boot, TypeScript and NestJS/);
+  assert.match(home, /href="\/work\/enterprise-ai-platform\/"/);
   assert.doesNotMatch(home, /Java &amp; Backend Tech Lead|Senior backend engineer|Java and Spring Boot systems first/i);
   assert.ok(home.indexOf("Real-Time Public-Safety Integration") < home.indexOf("Bare-Metal Kubernetes to GKE Migration"));
   assert.ok(work.indexOf("Software &amp; distributed systems") < work.indexOf("Production infrastructure"));
   assert.ok(work.indexOf("Production infrastructure") < work.indexOf("AI integration &amp; applied AI"));
-  assert.match(about, /Senior Software Engineer and Tech Lead/);
-  assert.match(about, /distributed systems, cloud platforms, reliable AI integrations, frontend delivery, and backend services across Java, Node\.js, and TypeScript/);
+  assert.match(about, /Senior Software Engineer and AI Engineering Consultant/);
+  assert.match(about, /Sep 2026 — Present/);
+  assert.match(about, /Aug 2023 — Jul 2026/);
+  assert.match(about, /16 departmental scorecards/);
 });
 
 test("responsive and reduced-motion fallbacks remain in the stylesheet", () => {
