@@ -12,20 +12,23 @@ const jetBrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
+const role = "Senior Software Engineer & AI Engineering Consultant";
+const description =
+  "Meherwer Ali designs and delivers enterprise AI platforms and distributed systems with TypeScript, NestJS, Java, and Spring Boot.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://meherwerali.github.io"),
-  title: "Meherwer Ali — Senior Software Engineer & Tech Lead",
-  description:
-    "Senior Software Engineer and Tech Lead building distributed systems, cloud platforms, reliable AI integrations, and modern web products across Java, Node.js, and TypeScript.",
+  title: `Meherwer Ali — ${role}`,
+  description,
   openGraph: {
-    title: "Senior Software Engineer & Tech Lead",
-    description: "Distributed systems, cloud platforms, reliable AI integration, and modern web engineering across Java, Node.js, and TypeScript.",
+    title: role,
+    description,
     images: [{ url: "/og.png", width: 1731, height: 909, alt: "Software systems, cloud platforms, and reliable AI integration." }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Senior Software Engineer & Tech Lead",
-    description: "Distributed systems, cloud platforms, reliable AI integration, and modern web engineering across Java, Node.js, and TypeScript.",
+    title: role,
+    description,
     images: ["/og.png"],
   },
   icons: {
