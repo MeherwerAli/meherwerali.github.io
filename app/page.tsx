@@ -1,4 +1,4 @@
-import { featuredProjects } from "./portfolio-data";
+import { featuredProjects, services } from "./portfolio-data";
 import { ProjectCard } from "./project-card";
 import { SectionRule, SiteFooter, SiteHeader } from "./site-chrome";
 
@@ -13,12 +13,28 @@ export default function Home() {
             <p className="code-label">/* Senior Software Engineer &amp; AI Engineering Consultant */</p>
             <h1 className="hero-title">
               <span>Hi, I&apos;m Meherwer Ali.</span>
-              <span className="hero-title-muted">I build distributed systems<br className="desktop-break" /> and AI platforms<i className="cursor" aria-hidden="true" /></span>
+              <span className="hero-title-muted">I build AI platforms<br className="desktop-break" /> and AI-integrated software<i className="cursor" aria-hidden="true" /></span>
             </h1>
             <p className="hero-summary">
-              I bring 8+ years of hands-on engineering experience across Java and Spring Boot, TypeScript and NestJS. I lead teams and take software from architecture and testing through Kubernetes delivery and production support.
+              I&apos;m an AI engineering consultant with 8+ years in distributed systems. I&apos;m building the enterprise AI platform and AI-assisted, spec-driven business products at Emirates Development Bank, across TypeScript and NestJS, Java and Spring Boot.
             </p>
-            <a className="primary-button" href="/work/">View Work <span aria-hidden="true">→</span></a>
+            <div className="hero-actions">
+              <a className="primary-button" href="/work/">View Work <span aria-hidden="true">→</span></a>
+              <a className="secondary-button" href="/contact/">Work with me</a>
+            </div>
+          </div>
+        </section>
+
+        <section className="shell services-section" aria-labelledby="services-title">
+          <SectionRule>What I do</SectionRule>
+          <h2 className="sr-only" id="services-title">What I do</h2>
+          <div className="services-grid">
+            {services.map((service) => (
+              <article className="service-card" key={service.title}>
+                <h3>{service.title}</h3>
+                <p>{service.summary}</p>
+              </article>
+            ))}
           </div>
         </section>
 

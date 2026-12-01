@@ -9,6 +9,8 @@ const routeFiles = new Map([
   ["/about/", "about/index.html"],
   ["/contact/", "contact/index.html"],
   ["/work/enterprise-ai-platform/", "work/enterprise-ai-platform/index.html"],
+  ["/work/corporate-scorecard/", "work/corporate-scorecard/index.html"],
+  ["/work/ai-assisted-spec-driven-delivery/", "work/ai-assisted-spec-driven-delivery/index.html"],
   ["/work/public-safety-distributed-integration/", "work/public-safety-distributed-integration/index.html"],
   ["/work/multi-tenant-jvm-modernization/", "work/multi-tenant-jvm-modernization/index.html"],
   ["/work/b2b-travel-microservices-platform/", "work/b2b-travel-microservices-platform/index.html"],
@@ -49,16 +51,18 @@ test("every primary page has the shared navigation, active state, and compact fo
   }
 });
 
-test("project index leads with backend experience and preserves public portfolio repositories", () => {
+test("project index lists every project and preserves public portfolio repositories", () => {
   const html = pages.get("/work/");
   for (const title of [
-    "Real-Time Public-Safety Integration",
+    "ANPR Data Integration for Sharjah &amp; Dubai Police",
+    "Corporate Scorecard",
+    "AI-Assisted, Spec-Driven Delivery",
     "Multi-Tenant JVM Platform Modernization",
     "B2B Travel Microservices Platform",
     "Healthcare Change-Data-Capture Pipeline",
     "Bare-Metal Kubernetes to GKE Migration",
     "Enterprise AI Platform",
-    "AI Data Integration Platform",
+    "AI-Driven Data Processing Platform",
     "LLM Reliability Gateway",
     "Cited Research Workbench",
     "LLM Eval &amp; Inference Lab",
@@ -80,6 +84,8 @@ test("project index leads with backend experience and preserves public portfolio
   }
   for (const slug of [
     "enterprise-ai-platform",
+    "corporate-scorecard",
+    "ai-assisted-spec-driven-delivery",
     "public-safety-distributed-integration",
     "multi-tenant-jvm-modernization",
     "b2b-travel-microservices-platform",
@@ -97,6 +103,8 @@ test("project index leads with backend experience and preserves public portfolio
 test("flagship pages retain every architecture dossier dimension", () => {
   for (const route of [
     "/work/enterprise-ai-platform/",
+    "/work/corporate-scorecard/",
+    "/work/ai-assisted-spec-driven-delivery/",
     "/work/public-safety-distributed-integration/",
     "/work/multi-tenant-jvm-modernization/",
     "/work/b2b-travel-microservices-platform/",
@@ -176,12 +184,17 @@ test("the official Medium mark is shared by the footer and contact card", async 
   await access(new URL("../public/medium-icon-white.svg", import.meta.url));
 });
 
-test("social metadata is site-specific and screenshot-only private details were not copied", () => {
+test("social metadata is site-specific and private details stay out while CV names are present", () => {
   const allHtml = [...pages.values()].join("\n");
   assert.match(pages.get("/"), /property="og:image" content="https:\/\/meherwerali\.github\.io\/og\.png"/);
   assert.doesNotMatch(allHtml, /codex-preview|react-loading-skeleton|Starter Project/);
-  assert.doesNotMatch(allHtml, /\(\+971\)|Zenith Gulf|AirRetailer|MEDZnMORE|Sibisoft|Nucleus Solutions|Sharjah Police|Dubai Police|WantedDB|SourceDB/);
-  assert.doesNotMatch(allHtml, /Emirates Development Bank|Unison Insight|Al Etihad Credit Bureau|\[COMPANY\]|\[ROLE TITLE\]|Immediate Availability|30 days.{0,10}notice|UAE Residence Visa/i);
+  assert.doesNotMatch(allHtml, /\(\+971\)|\+92\d|WantedDB|SourceDB/);
+  assert.doesNotMatch(allHtml, /\[COMPANY\]|\[ROLE TITLE\]|Immediate Availability|30 days.{0,10}notice|UAE Residence Visa/i);
+  assert.doesNotMatch(allHtml, /\b(?:CSTO|SPOC|CFO|NPL)\b|CEO Office|Strategy Team|InfoSec|rc\/m\d|![0-9]{3}\b/);
+  const about = pages.get("/about/");
+  for (const name of ["Emirates Development Bank", "Unison Insight", "Zenith Gulf", "AirRetailer", "MEDZnMORE", "Sibisoft", "Nucleus Solutions"]) {
+    assert.ok(about.includes(name), `about page should name ${name}`);
+  }
 });
 
 test("positioning matches the CV title without erasing technical evidence", () => {
@@ -189,12 +202,17 @@ test("positioning matches the CV title without erasing technical evidence", () =
   const work = pages.get("/work/");
   const about = pages.get("/about/");
   assert.match(home, /Senior Software Engineer &amp; AI Engineering Consultant/);
-  assert.match(home, /Java and Spring Boot, TypeScript and NestJS/);
+  assert.match(home, /TypeScript and NestJS, Java and Spring Boot/);
+  assert.match(home, /AI platforms/);
+  assert.match(home, /What I do/);
+  assert.match(home, /href="\/contact\/"[^>]*>Work with me/);
+  assert.match(home, /href="\/work\/corporate-scorecard\/"/);
+  assert.match(home, /href="\/work\/ai-assisted-spec-driven-delivery\/"/);
   assert.match(home, /href="\/work\/enterprise-ai-platform\/"/);
   assert.doesNotMatch(home, /Java &amp; Backend Tech Lead|Senior backend engineer|Java and Spring Boot systems first/i);
-  assert.ok(home.indexOf("Real-Time Public-Safety Integration") < home.indexOf("Bare-Metal Kubernetes to GKE Migration"));
-  assert.ok(work.indexOf("Software &amp; distributed systems") < work.indexOf("Production infrastructure"));
-  assert.ok(work.indexOf("Production infrastructure") < work.indexOf("AI integration &amp; applied AI"));
+  assert.ok(home.indexOf("Enterprise AI Platform") < home.indexOf("ANPR Data Integration"));
+  assert.ok(work.indexOf("AI engineering &amp; AI-integrated products") < work.indexOf(">Distributed systems<"));
+  assert.ok(work.indexOf(">Distributed systems<") < work.indexOf(">Production infrastructure<"));
   assert.match(about, /Senior Software Engineer and AI Engineering Consultant/);
   assert.match(about, /Sep 2026 — Present/);
   assert.match(about, /Aug 2023 — Jul 2026/);
@@ -205,6 +223,7 @@ test("responsive and reduced-motion fallbacks remain in the stylesheet", () => {
   const tabletRules = css.slice(css.indexOf("@media (max-width: 780px)"), css.indexOf("@media (max-width: 480px)"));
   const phoneRules = css.slice(css.indexOf("@media (max-width: 480px)"), css.indexOf("@media (prefers-reduced-motion: reduce)"));
   assert.match(tabletRules, /\.featured-grid,[\s\S]*grid-template-columns: 1fr/);
+  assert.match(tabletRules, /\.services-grid \{\s*grid-template-columns: 1fr/);
   assert.match(tabletRules, /\.contact-layout,[\s\S]*grid-template-columns: 1fr/);
   assert.match(tabletRules, /\.about-layout[\s\S]*grid-template-columns: 1fr/);
   assert.match(phoneRules, /\.nav-links[\s\S]*font-size: 0\.66rem/);
