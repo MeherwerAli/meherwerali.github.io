@@ -16,7 +16,7 @@ export default function Home() {
               <span className="hero-title-muted">I build AI platforms<br className="desktop-break" /> and AI-integrated software<i className="cursor" aria-hidden="true" /></span>
             </h1>
             <p className="hero-summary">
-              I&apos;m an AI engineering consultant with 8+ years in distributed systems. I&apos;m building the enterprise AI platform and AI-assisted, spec-driven business products at Emirates Development Bank, across TypeScript and NestJS, Java and Spring Boot.
+              I&apos;m an AI engineering consultant with 8+ years in distributed systems, working for UAE companies since 2022. I&apos;m building the enterprise AI platform and AI-assisted, spec-driven business products at Emirates Development Bank, across TypeScript and NestJS, Java and Spring Boot.
             </p>
             <div className="hero-actions">
               <a className="primary-button" href="/work/">View Work <span aria-hidden="true">→</span></a>
