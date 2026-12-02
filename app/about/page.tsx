@@ -118,7 +118,7 @@ export default function AboutPage() {
               My current work is AI engineering at Emirates Development Bank: shared AI services for documents, a model catalogue with cost controls, and business products delivered through an AI-assisted, spec-driven workflow where coding agents review specs and code and engineers own the merge.
             </p>
             <p>
-              Before that I spent years on event-driven systems, data pipelines, and Kubernetes platforms. That is why I treat AI as one stage in a system that still needs contracts, tests, observability, and a recovery path. I stay hands-on as a technical lead: I mentor engineers, review designs and code, and work with Product and QA from specification to production.
+              I have worked for UAE companies since 2022, on a corporate travel platform, government security systems, and now banking. Before that I spent years on event-driven systems, data pipelines, and Kubernetes platforms. That is why I treat AI as one stage in a system that still needs contracts, tests, observability, and a recovery path. I stay hands-on as a technical lead: I mentor engineers, review designs and code, and work with Product and QA from specification to production.
             </p>
 
             <div className="experience-block">
