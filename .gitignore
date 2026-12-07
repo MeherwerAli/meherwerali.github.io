@@ -40,4 +40,4 @@ yarn-error.log*
 /.playwright-cli/
 /work/
 *.tsbuildinfo
-config.bat
+.env
